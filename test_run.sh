@@ -4,5 +4,5 @@ if [ $# -lt 1 ]; then
 	exit 1
 fi
 
-TIME=`date +"%H%M%S"`
+TIME=$(TZ=UTC-9 date '+%Y%m%d-%H%M%S')
 cargo run < src/in/$1 > src/out/$1_$TIME.txt

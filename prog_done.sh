@@ -10,7 +10,7 @@ if [ $# -lt 2 ]; then
 	exit 1
 fi
 
-TIME=`date +"%H%M%S"`
+TIME=$(TZ=UTC-9 date '+%Y%m%d-%H%M%S')
 cp src/main.rs problem_done/$1_$TIME.rs
 
 # AtCoderスタイル
