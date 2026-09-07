@@ -1,48 +1,38 @@
 fn main() {
     
 }
-
+// const MOD93: usize = 998244353;
 // const MOD17: usize = 1000000007;
-/*
-const MOD93: usize = 998244353;
-fn mod_add(a: usize, b: usize) -> usize { let ret1 = a % MOD93; let ret2 = b % MOD93; (ret1 + ret2) % MOD93 }
-fn mod_sub(a: usize, b: usize) -> usize { let ret1 = a % MOD93; let ret2 = b % MOD93; (ret1 + MOD93 - ret2) % MOD93 }
-fn mod_mul(a: usize, b: usize) -> usize { let ret1 = a % MOD93; let ret2 = b % MOD93; (ret1 * ret2) % MOD93 }
-*/
 // const INV2: usize = 499122177; // MOD93の剰余世界では、1/2の代わりにこれを掛ける
 // const INF: usize = 1 << 60;
-// const D: [Pos; 4] = [Pos{x:!0, y:0}, Pos{x:0, y:!0}, Pos{x:1, y:0}, Pos{x:0, y:1}]; // 上左下右
 // const D: [(usize, usize); 4] = [(!0, 0), (0, !0), (1, 0), (0, 1)]; // 上左下右
-// const D4 : [Pos; 4] = [(-1, 0), (0, -1), (1, 0), (0, 1)];// 上左下右
 // fn us(x: i32) -> usize { x as usize }
 
-#[allow(unused)]
-#[derive(PartialEq, Eq, PartialOrd, Ord, Hash, Clone)]
-struct Pos {
-    x: usize,
-    y: usize,
-}
-#[allow(unused)]
-enum Direction {
-    UP = 0,
-    LEFT = 1,
-    DOWN = 2,
-    RIGHT = 3,
-}
-#[allow(unused)]
-#[derive(PartialEq, Eq, PartialOrd, Ord, Hash, Clone)]
-struct LoopCount {
-    ans: usize, // 答え
-    step: usize, // 残りステップ
-    pos: usize, // 現在位置
-    cycle_len: usize, // サイクル数
-    cycle_add: usize, // サイクルによる増加
-}
-#[allow(unused)]
-use proconio::{input, input_interactive, marker::Chars, marker::Usize1};
+// 文字の定義
+// const CHAR_SZ: usize = 26;
+// const UPPER_A_ASCII : usize = 0x41;
+// const UPPER_Z_ASCII : usize = UPPER_A_ASCII + SZ - 1;
+// const LOWER_A_ASCII : usize = 0x61;
+// const LOWER_Z_ASCII : usize = LOWER_A_ASCII + SZ - 1;
 
+// #[allow(unused)]
+// #[derive(PartialEq, Eq, PartialOrd, Ord, Hash, Clone)]
+// struct Pos {
+//     x: usize,
+//     y: usize,
+// }
+// #[allow(unused)]
+// enum Direction {
+//     UP = 0,
+//     LEFT = 1,
+//     DOWN = 2,
+//     RIGHT = 3,
+// }
+
+// library
 #[allow(unused)]
 use std::{
+    println, print,
     mem::swap,
     cmp::min, cmp::max,
     cmp::Reverse,
@@ -52,28 +42,22 @@ use std::{
     collections::VecDeque,
     iter::FromIterator,
 };
+
+// -- atcoder/Yuki --
+#[allow(unused)]
+// use proconio::{input, marker::Chars, marker::Usize1};
+use proconio::{input, input_interactive, marker::Chars, marker::Usize1};
+
+// -- atcoder-only --
 #[allow(unused)]
 use itertools::Itertools;
 #[allow(unused)]
 use num::{integer::gcd, Signed};
 #[allow(unused)]
+use num_integer::Roots;// 通常の平方根
+#[allow(unused)]
 use superslice::Ext;
 #[allow(unused)]
 use rand::Rng;
-
-// 連想配列のデバッグ
-#[allow(unused)]
-fn dbg_print_mp(mp: &HashMap<usize, usize>) {
-    for (&k, &v) in mp { println!("key:{} val:{}", k, v); }
-}
-// グリッドのデバッグ
-#[allow(unused)]
-fn dbg_print_grid(h: usize, w: usize, grid: &Vec<Vec<char>>) {
-    for i in 0..h { for j in 0..w { print!("{}", grid[i][j]); } println!(); }
-}
-// 最短距離のデバッグ
-#[allow(unused)]
-fn dbg_print_dist(h: usize, w: usize, dist: &Vec<Vec<usize>>) {
-    let limit = 255;
-    for i in 0..h { for j in 0..w { print!("{:03} ", min(dist[i][j], limit)); } println!(); }
-}
+// let mut rng = rand::thread_rng();
+// let n = rng.gen_range(1, 1000);
