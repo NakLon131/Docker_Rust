@@ -1,0 +1,13 @@
+{
+  "calc_acc": {
+    "prefix": "calc_acc",
+    "body": [
+      "fn calc_acc(sz: usize, x: &Vec<usize>) -> Vec<usize> {",
+      "    let mut acc = vec![0; sz+1];",
+      "    for i in 0..sz { acc[i+1] = x[i]; }",
+      "    for i in 0..sz { acc[i+1] += acc[i]; }",
+      "    acc",
+      "}",
+    ]
+  }
+}
