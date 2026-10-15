@@ -1,0 +1,78 @@
+{
+  "calc_prefix_sum": {
+    "prefix": "prefix_sum",
+    "body": [
+      "// 前から累積和 [0]=0,[sz]=all",
+      "pub fn calc_prefix_sum(sz: usize, x: &Vec<usize>) -> Vec<usize> {",
+      "    let mut acc = vec![0; sz+1];",
+      "    for i in 0..sz { acc[i+1] = x[i]; }",
+      "    for i in 0..sz { acc[i+1] += acc[i]; }",
+      "    acc",
+      "}",
+    ]
+  },
+  "calc_prefix_max": {
+    "prefix": "prefix_max",
+    "body": [
+      "// 前から累積max [0]=0,[sz]=all",
+      "pub fn calc_prefix_max(sz: usize, x: &Vec<usize>) -> Vec<usize> {",
+      "    let init = 0usize; // 最小値で初期化",
+      "    let mut acc = vec![init; sz+1];",
+      "    for i in 0..sz { acc[i+1] = x[i]; }",
+      "    for i in 0..sz { acc[i+1] = acc[i+1].max(acc[i]); }",
+      "    acc",
+      "}",
+    ]
+  },
+  "calc_prefix_min": {
+    "prefix": "prefix_min",
+    "body": [
+      "// 前から累積min [0]=inf,[sz]=all",
+      "pub fn calc_prefix_min(sz: usize, x: &Vec<usize>) -> Vec<usize> {",
+      "    let init = 1usize << 60; // 最大値で初期化",
+      "    let mut acc = vec![init; sz+1];",
+      "    for i in 0..sz { acc[i+1] = x[i]; }",
+      "    for i in 0..sz { acc[i+1] = acc[i+1].min(acc[i]); }",
+      "    acc",
+      "}",
+    ]
+  },
+  "calc_suffix_sum": {
+    "prefix": "suffix_sum",
+    "body": [
+      "// 後ろから累積和 [0]=all,[sz]=0",
+      "pub fn calc_suffix_sum(sz: usize, x: &Vec<usize>) -> Vec<usize> {",
+      "    let mut acc = vec![0; sz+1];",
+      "    for i in 0..sz { acc[i] = x[i]; }",
+      "    for i in (0..sz).rev() { acc[i] += acc[i+1]; }",
+      "    acc",
+      "}",
+    ]
+  },
+  "calc_suffix_max": {
+    "prefix": "suffix_max",
+    "body": [
+      "// 後ろから累積max [0]=all,[sz]=0",
+      "pub fn calc_suffix_max(sz: usize, x: &Vec<usize>) -> Vec<usize> {",
+      "    let init = 0usize; // 最小値で初期化",
+      "    let mut acc = vec![init; sz+1];",
+      "    for i in 0..sz { acc[i] = x[i]; }",
+      "    for i in (0..sz).rev() { acc[i] = acc[i].max(acc[i+1]); }",
+      "    acc",
+      "}",
+    ]
+  },
+  "calc_suffix_min": {
+    "prefix": "suffix_min",
+    "body": [
+      "// 後ろから累積min [0]=all,[sz]=0",
+      "pub fn calc_suffix_min(sz: usize, x: &Vec<usize>) -> Vec<usize> {",
+      "    let init = 1usize << 60; // 最大値で初期化",
+      "    let mut acc = vec![init; sz+1];",
+      "    for i in 0..sz { acc[i] = x[i]; }",
+      "    for i in (0..sz).rev() { acc[i] = acc[i].min(acc[i+1]); }",
+      "    acc",
+      "}",
+    ]
+  }
+}

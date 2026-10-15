@@ -1,3 +1,30 @@
+// https://github.com/NakLon131/AtCoder_Rust
+/*
+書き出し用メモ
+
+問題概要：
+
+
+出力するもの確認：
+- 総和、最大値、最小値、個数、辞書順、全列挙
+
+考察ポイント：
+- グラフやべん図で表現する
+- 操作順、入力順の入れ替えが可能か？
+- オンラインで結果を出力する必要があるか？
+- 貪欲法(前から、後ろから、大きい順、小さい順)で必ず導けるか？
+- 特殊な制約がないか？
+  - 極端に小さい制約
+  - 変な問題設定(N+1頂点のグラフ)
+- 答えの上限や下限はどうなるか？
+- 後ろから操作した方が楽か？
+- 答えを決め打ちすると楽に解けないか？
+- 複数の問題に切り分け可能か？
+- シミュレーションで解くはなるべく避ける
+- 複雑な実装をしていないか？
+
+*/
+
 fn main() {
     
 }
@@ -52,7 +79,7 @@ use proconio::{input, input_interactive, marker::Chars, marker::Usize1};
 #[allow(unused)]
 use itertools::Itertools;
 #[allow(unused)]
-use num::{integer::gcd, Signed};
+use num::{integer::gcd, integer::lcm, Signed};
 #[allow(unused)]
 use num_integer::Roots;// 通常の平方根
 #[allow(unused)]
