@@ -1,0 +1,29 @@
+{
+  "fmin": {
+    "prefix": "fmin",
+    "body": [
+      "// f64型配列の最小値 ",
+      "pub fn fmin(x: &Vec<f64>) -> f64 {",
+      "    let mut ret = x[0];",
+      "    for &i in x {",
+      "        if ret > i { ret = i; }",
+      "    }",
+      "    ret",
+      "}"
+    ]
+  },
+  "fmax": {
+    "prefix": "fmax",
+    "body": [
+      "// f64型配列の最大値値 ",
+      "pub fn fmax(x: &Vec<f64>) -> f64 {",
+      "    let mut ret = x[0];",
+      "    for &i in x {",
+      "        if ret < i { ret = i; }",
+      "    }",
+      "    ret",
+      "}"
+    ]
+  },
+
+}

@@ -1,4 +1,4 @@
-// https://github.com/NakLon131/AtCoder_Rust
+// 公開リポジトリ：https://github.com/NakLon131/AtCoder_Rust
 /*
 書き出し用メモ
 
