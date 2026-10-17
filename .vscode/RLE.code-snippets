@@ -2,23 +2,20 @@
   "runlen": {
     "prefix": "runlen",
     "body": [
-      "// ランレングス圧縮",
-      "pub fn runlen(arr: &Vec<char>) -> Vec<(char, usize)> {",
+      "// ランレングス圧縮(Run-Length Encoding)",
+      "pub fn runlen<T: PartialEq + Clone>(arr: &Vec<T>) -> Vec<(T, usize)> {",
       "    let len = arr.len();",
       "    let mut arr_ret = Vec::new();",
       "    let mut tail = 0;",
       "    let mut top = 0;",
       "    while tail < len {",
-      "        let now_c = arr[tail];",
-      "        while top < len && now_c == arr[top] {",
-      "            top += 1;",
-      "        }",
+      "        let now_c = arr[tail].clone();",
+      "        while top < len && now_c == arr[top] { top += 1; }",
       "        arr_ret.push((now_c, top - tail));",
       "        tail = top;",
       "    }",
       "    arr_ret",
-      "}",
-
+      "}"
     ]
   }
 }
