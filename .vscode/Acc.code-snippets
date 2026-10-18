@@ -74,5 +74,34 @@
       "    acc",
       "}",
     ]
+  },
+  "Imos": {
+    "prefix": "Imos",
+    "body": [
+      "struct Imos {",
+      "    sz: usize, arr: Vec<i64>",
+      "}",
+      "impl Imos {",
+      "    pub fn new(n: usize) -> Self {",
+      "        Imos { sz: n+5, arr: vec![0; n+5+1] }",
+      "    }",
+      "",
+      "    // 加算範囲[l..r)をセット",
+      "    pub fn set_add_range(&mut self, l: usize, r: usize, add_value: i64) {",
+      "        self.arr[l] += add_value;",
+      "        self.arr[r] -= add_value;",
+      "    }",
+      "    // 全体加算の実施",
+      "    pub fn calc_acc(&mut self) {",
+      "        for i in 0..self.sz-1 {",
+      "            self.arr[i + 1] += self.arr[i];",
+      "        }",
+      "    }",
+      "    // 指定した範囲[l..r)を取得",
+      "    pub fn get_range(&mut self, l: usize, r: usize) -> Vec<i64> {",
+      "        self.arr[l..r].to_vec()",
+      "    }",
+      "}",
+    ]
   }
 }
