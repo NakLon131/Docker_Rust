@@ -1,0 +1,28 @@
+{
+  "is_bipartite": {
+    "prefix": "is_bipartite",
+    "body": [
+      "const UNKNOWN : usize = 1 << 60;",
+      "// 二部判定 無向グラフで動作する(有向グラフの場合は無向グラフに事前に直す)",
+      "// 使用例：アルゴリズム数学047 連結成分ごとにチェック(すべて二部なら、二部グラフ)",
+      "fn is_bipartite(",
+      "    cpos: usize, graph: &Vec<Vec<usize>>,",
+      "    seen: &mut Vec<usize>,",
+      ") -> bool {",
+      "    // 次の頂点を見る",
+      "    for &npos in &graph[cpos] {      ",
+      "        // 隣の頂点がまだ塗られていないなら、今と違う色を塗って次を調べる",
+      "        if seen[npos] == UNKNOWN {",
+      "            seen[npos] = 1 - seen[cpos];",
+      "            let ret = is_bipartite(npos, graph, seen);",
+      "            if !ret { return false; }",
+      "        }",
+      "        // 隣の頂点が塗られているなら、今と違う色でないといけない",
+      "        else if seen[npos] == seen[cpos] { return false; }",
+      "    }",
+      "    // すべて見たので矛盾なし -> 二部",
+      "    true",
+      "}",
+    ]
+  }
+}
