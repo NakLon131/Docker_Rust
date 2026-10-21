@@ -21,6 +21,10 @@
       "    }",
       "    ret",
       "}",
+      "#[allow(unused)]",
+      "pub fn mod_sum(a: &Vec<usize>) -> usize { let mut ret = 0; for &val in a { ret = mod_add(ret, val); } ret }",
+      "#[allow(unused)]",
+      "pub fn mod_product(a: &Vec<usize>) -> usize { let mut ret = 1; for &val in a { ret = mod_mul(ret, val); } ret }",
     ]
   }
 }
