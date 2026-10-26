@@ -1,0 +1,43 @@
+{
+  "angle_sort": {
+    "prefix": "angle_sort",
+    "body": [
+      "// 偏角ソート",
+      "// 原点を中心として、象限を3->4->1->2の順になるようにソートする",
+      "pub fn angle_sort(xy: &Vec<(i64, i64)>) -> Vec<(i64, i64)> {",
+      "    let mut ret = xy.clone();",
+      "    ret.sort_unstable_by(|&i, &j| compare_angle(i, j));",
+      "    ret.reverse();",
+      "    ret    ",
+      "}",
+      "// 第1,2象限(度数法で[0..180))をグループ0、第3,4象限(度数法で[180..360))をグループ1にする",
+      "fn get_angle_group(p: (i64, i64)) -> i8 {",
+      "    if p.1 > 0 || p.1 == 0 && p.0 > 0 { return 0; }",
+      "    else { return 1;}",
+      "}",
+      "// 偏角比較",
+      "fn compare_angle(p1: (i64, i64), p2: (i64, i64)) -> std::cmp::Ordering {",
+      "    let p1_group = get_angle_group(p1);",
+      "    let p2_group = get_angle_group(p2);",
+      "",
+      "    // グループが異なる場合は、グループ番号で比較",
+      "    if p1_group != p2_group { return p1_group.cmp(&p2_group); }",
+      "",
+      "    // グループが同じの場合は、ベクトルの外積で比較",
+      "    // 外積が正: Aから見て時計回りで先に見つかる",
+      "    // 外積が負: Aから見て半時計周りで先に見つかる",
+      "    let cross = calc_outer(p1, p2);",
+      "    if cross > 0 { return std::cmp::Ordering::Greater; }",
+      "    else if cross < 0 { return std::cmp::Ordering::Less; }",
+      "    else { return std::cmp::Ordering::Equal; }",
+      "}",
+    ]
+  },
+  "calc_outer": {
+    "prefix": "calc_outer",
+    "body": [
+      "// ベクトルの外積 (p1_x * p2_y - p1_y * p2_x)",
+      "pub fn calc_outer(p1: (i64, i64), p2: (i64, i64)) -> i64 { p1.0 * p2.1 - p1.1 * p2.0 }"
+    ]
+  },
+}
