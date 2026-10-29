@@ -1,0 +1,20 @@
+{
+  "get_area_lrud": {
+    "prefix": "get_area_lrud",
+    "body": [
+      "pub fn get_area_lrud(h: usize, w: usize, s: &Vec<Vec<char>>, c: char) -> (usize, usize, usize, usize) {",
+      "    let mut l = w-1; let mut r = 0;",
+      "    let mut u = h-1; let mut d = 0;",
+      "    for i in 0..h {",
+      "        for j in 0..w {",
+      "            if s[i][j] == c {",
+      "                u = std::cmp::min(u, i); d = std::cmp::max(d, i);",
+      "                l = std::cmp::min(l, j); r = std::cmp::max(r, j);",
+      "            }",
+      "        }",
+      "    }",
+      "    (l, r, u, d)",
+      "}",
+    ]
+  }
+}
