@@ -45,7 +45,7 @@
       "pub fn suffix_sum<T>(x: &[T]) -> Vec<T> where T: Copy + Default + std::ops::AddAssign {",
       "    let sz = x.len();",
       "    let mut acc = vec![T::default(); sz+1];",
-      "    for i in 0..sz { acc[i] = x[i]; }",
+      "    for i in (0..sz).rev() { acc[i] = x[i]; }",
       "    for i in (0..sz).rev() { let prev = acc[i+1]; acc[i] += prev; }",
       "    acc",
       "}",
@@ -54,12 +54,12 @@
   "calc_suffix_max": {
     "prefix": "suffix_max",
     "body": [
-      "// 後ろから累積max [0]=all,[sz]=0",
-      "pub fn calc_suffix_max(sz: usize, x: &Vec<usize>) -> Vec<usize> {",
-      "    let init = 0usize; // 最小値で初期化",
-      "    let mut acc = vec![init; sz+1];",
-      "    for i in 0..sz { acc[i] = x[i]; }",
-      "    for i in (0..sz).rev() { acc[i] = acc[i].max(acc[i+1]); }",
+      "// 後ろから累積max [0]=all,[sz]=init",
+      "pub fn suffix_max<T>(x: &[T]) -> Vec<T> where T: Copy + Ord + Default + std::ops::AddAssign {",
+      "    let sz = x.len();",
+      "    let mut acc = vec![T::default(); sz];",
+      "    for i in (0..sz).rev() { acc[i] = x[i]; }",
+      "    for i in (0..sz-1).rev() { acc[i] = acc[i].max(acc[i+1]); }",
       "    acc",
       "}",
     ]
@@ -67,11 +67,11 @@
   "calc_suffix_min": {
     "prefix": "suffix_min",
     "body": [
-      "// 後ろから累積min [0]=all,[sz]=0",
+      "// 後ろから累積min [0]=all,[sz]=init",
       "pub fn suffix_min<T>(x: &[T]) -> Vec<T> where T: Copy + Ord + Default + std::ops::AddAssign {",
       "    let sz = x.len();",
       "    let mut acc = vec![T::default(); sz];",
-      "    for i in 0..sz { acc[i] = x[i]; }",
+      "    for i in (0..sz).rev() { acc[i] = x[i]; }",
       "    for i in (0..sz-1).rev() { acc[i] = acc[i].min(acc[i+1]); }",
       "    acc",
       "}",
