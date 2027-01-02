@@ -1,4 +1,4 @@
-// 公開リポジトリ：https://github.com/NakLon131/AtCoder_Rust
+// 公開リポジトリ：https://github.com/NakLon131/Docker_Rust
 /*
 書き出し用メモ　思いついたことを書き出す
 
