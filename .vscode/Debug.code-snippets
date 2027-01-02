@@ -1,0 +1,30 @@
+{
+  "dbg_heap": {
+    "prefix": "dbg_heap",
+    "body": [
+      "// イベント順に処理する問題のシミュレーションに使用",
+      "#[allow(unused)]",
+      "#[derive(PartialEq, Eq, PartialOrd, Ord, Hash, Clone)]",
+      "struct HeapItem {",
+      "    end: usize,",
+      "    start: usize,",
+      "    id: usize,",
+      "}",
+      "#[allow(unused)]",
+      "fn dbg_heap_item(hp: &BinaryHeap<Reverse<HeapItem>>) {",
+      "    println!(\"--dbg heap start--\");",
+      "    // 優先度付きキューのクローンを作って、pop()した順番に取り出す",
+      "    let mut temp = hp.clone();",
+      "    while let Some(Reverse(item)) = temp.pop() {",
+      "        print!(\"{} \", item.end);",
+      "        print!(\"{} \", item.start);",
+      "        print!(\"{} \", item.id);",
+      "        println!();",
+      "    }",
+      "    println!(\"--dbg heap end--\");",
+      "}",
+      "// let push_item = HeapItem {end: start + interval, start: start, id: id};",
+      "// hp.push(push_item);",
+    ]
+  },
+}
